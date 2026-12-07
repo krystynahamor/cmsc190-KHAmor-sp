@@ -1,0 +1,625 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ---------------- Page and text ----------------
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}            
+\usepackage{courier}
+\usepackage{setspace}
+\usepackage{indentfirst} 
+\usepackage[none]{hyphenat} 
+\tolerance=2000              
+\emergencystretch=3em         
+
+\doublespacing
+\setlength{\parindent}{0.5in}
+\pagestyle{plain}                
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage{url}
+
+% ---------------- Section headings ----------------
+% I. INTRODUCTION   (bold, left)
+% A. Background     (italic, left)
+% 1. Environment    (plain, left)
+\usepackage{titlesec}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection-}
+\renewcommand{\p@subsubsection}{\thesection-\thesubsection.}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries}{\thesection.}{0.5em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{0pt}
+\titlespacing*{\subsection}{0pt}{6pt}{0pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{0pt}
+
+% ---------------- Table of contents ----------------
+\usepackage{tocloft}
+\setcounter{tocdepth}{3}
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\cfttoctitlefont}{\normalsize\bfseries}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{12pt}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{0.6}
+
+\newsavebox{\tocnumbox}
+\makeatletter
+\newcommand{\tocnumtight}[2]{%
+  \expandafter\renewcommand\csname cft#1presnum\endcsname{\global\setbox\tocnumbox\hbox\bgroup}%
+  \expandafter\renewcommand\csname cft#1aftersnum\endcsname{.\egroup}%
+  \expandafter\renewcommand\csname cft#1aftersnumb\endcsname{\usebox{\tocnumbox}\ }%
+  \expandafter\setlength\csname cft#1numwidth\endcsname{0pt}%
+  \expandafter\setlength\csname cft#1indent\endcsname{#2}}
+\makeatother
+\tocnumtight{sec}{0pt}
+\tocnumtight{subsec}{1.2em}
+\tocnumtight{subsubsec}{2.4em}
+\setlength{\cftbeforesecskip}{0pt}
+
+% ---------------- Captions ----------------
+% "Fig. 1: Caption", centered, smaller font
+\usepackage[font=small,labelsep=colon,justification=centering]{caption}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table}
+
+% ---------------- References ----------------
+\renewcommand{\refname}{References}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------- Wireframe / screenshot figure ----------------
+\newcommand{\wireframe}[4][0.4\textwidth]{%
+\begin{figure}[H]
+\centering
+\IfFileExists{#2}{\includegraphics[width=#1]{#2}}{%
+\fbox{\parbox[c][2.4in][c]{0.85\textwidth}{\centering\small Add image here:\\[4pt]\texttt{\detokenize{#2}}}}}
+\caption{#3}
+\label{#4}
+\end{figure}}
+
+% ---------------- Details ----------------
+\newcommand{\sptitle}{IskaSama: A Recreational Activity and Companion Recommendation Mobile Application for UPLB Students}
+\newcommand{\spauthor}{Krystynah H. Amor}
+\newcommand{\spadviser}{John Patrick VJ. Albacea}
+\newcommand{\spdirector}{Dr. Rachel Edita O. Roxas}
+\newcommand{\spdate}{November 2026}
+
+\newcommand{\signature}[1]{%
+\par\vspace{0.5in}%
+\rule{2.3in}{0.4pt}\\
+#1\par}
+
+\begin{document}
+
+% ================= TITLE PAGE (no page number) =================
+\pagenumbering{roman}
+\begin{titlepage}
+\singlespacing
+\centering
+\vspace*{0.6in}
+{\sptitle\par}
+\vfill
+A Special Problem\\
+Presented to the Faculty of\\
+The Institute of Computer Science\\
+University of the Philippines Los Ba\~{n}os\par
+\vfill
+\spauthor\\
+\spdate\par
+\vspace*{0.8in}
+\end{titlepage}
+
+% ================= APPROVAL PAGE =================
+\setcounter{page}{2}
+\begin{center}
+\singlespacing
+\thispagestyle{empty}
+\vspace*{0.1in}
+\sptitle\par
+\vspace{0.35in}
+by\par
+\vspace{0.35in}
+\spauthor\par
+\vspace{0.6in}
+In partial fulfillment of the requirements for the degree of\\
+Bachelor of Science in Computer Science\par
+\vspace{0.3in}
+\signature{\spadviser\\Adviser}
+\signature{Date Signed}
+\vspace{0.4in}
+\signature{\spdirector\\Director\\Institute of Computer Science}
+\signature{Date Signed}
+\end{center}
+\clearpage
+
+% \clearpage
+
+% ================= TABLE OF CONTENTS =================
+\setcounter{page}{3}
+\begin{spacing}{1.5}
+\addcontentsline{toc}{section}{TABLE OF CONTENTS}
+
+\tableofcontents
+\end{spacing}
+\clearpage
+
+% ================= MAIN TEXT =================
+\pagenumbering{arabic}
+
+% =====================================================================
+\section{INTRODUCTION}
+% =====================================================================
+
+\subsection{Background of the Study}
+Recreational activities such as badminton, hiking, pickleball, and video games are a common way for students to stay active and meet other people. The World Health Organization recommends 150 to 300 minutes of moderate physical activity per week~\cite{Bull2020}, and outdoor recreation has been linked to better well-being among university students~\cite{Puhakka2021}. Many of these activities, however, are more enjoyable, or only possible, with others, so students often need to find a companion, or \textit{kasama}.
+
+At the University of the Philippines Los Ba\~{n}os (UPLB), students who cannot find a \textit{kasama} among their friends usually post on Facebook pages such as the UPLB Freedom Wall, UPLB Student Help Desk, and Elbids. A contextual inquiry with nine UPLB students found that these pages do not work well for this purpose~\cite{Amor2026}. Activity posts are buried among unrelated content, important details such as the location, schedule, skill level, and number of participants are often missing, and posts cannot be filtered. Many posts are also anonymous, which makes students hesitant to respond. In the same study, a prototype that verifies students through their UP Mail accounts was evaluated with 32 UPLB students, and 90\% said they would trust it to connect them with reliable activity companions~\cite{Amor2026}.
+
+Even with a dedicated platform, students would still need to look through many posts to find the ones that suit them. Recommender systems address this problem by suggesting items that match a user's preferences~\cite{ResnickVarian1997}. The earlier prototype of this study, Looking for Kasama, identified a personalized recommendation feature as future work~\cite{Amor2026}.
+
+IskaSama is a mobile application for UPLB students that builds on this prototype. Students sign in with their UP Mail accounts, post and join recreational activities, and receive recommendations of activities and potential companions based on their preferences and the activities they have joined. Participants can also coordinate through simple in-app messaging. Since students meet people they may not know in different places on and around campus, IskaSama is designed with their safety in mind. After each activity, participants evaluate whether it took place as posted, whether they felt safe, and whether they would join the host again, which builds a trust indicator for each host. Every post, join, change, and report is kept in logs that can be traced when a safety concern is investigated. Administrators review reports and protect personal information, while a super administrator monitors the platform and generates investigation and summary reports.
+
+\subsection{Statement of the Problem}
+UPLB students who want to join recreational activities have no dedicated platform for finding activities and companions that match their interests, skill level, and schedule. General Facebook pages bury activity posts, leave out key details, cannot be filtered, and allow anonymous posts that students hesitate to respond to~\cite{Amor2026}. Even on a dedicated platform, students would still have to look through every post to find the ones that suit them, and nothing would help them join activities again with people they have already played with.
+
+Specifically, this study seeks to answer the following questions:
+\begin{enumerate}
+\item How can user preferences and previous engagement be incorporated into personalized recommendations for recreational activities and potential companions among UPLB students?
+\item How can a personalized recommendation platform be designed, implemented, and verified to recommend relevant recreational activities and potential companions based on users' preferences and previous engagement?
+\item How do UPLB students evaluate the usability, usefulness, and relevance of IskaSama's recommendations based on their actual interactions?
+\end{enumerate}
+
+\subsection{Significance of the Study}
+Finding suitable recreational activities and companions can be hard for university students, especially when existing platforms do not suggest activities based on their interests and past participation. By giving personalized recommendations, IskaSama may help UPLB students find relevant activities and people to join, giving them more chances to stay active and meet others. Post-event evaluations, host trust indicators, and traceable logs may also make it safer for students to meet companions they do not yet know.
+
+The platform may also help student organizations and activity organizers reach interested students. Its summary reports of activities by time and place may show which activities, venues, and schedules are popular among students, which may help student organizations and university offices plan recreational programs. The study supports Sustainable Development Goal 3 (SDG 3), Good Health and Well-Being, since physical activity contributes to several Sustainable Development Goals~\cite{WHO2018}. Its concept may also be adapted by other universities, with changes to their own activities, locations, and verification procedures.
+
+\subsection{Objectives of the Study}
+The main objective of this study is to develop and evaluate IskaSama, a personalized recommendation platform that assists UPLB students in discovering recreational activities and potential companions using their preferences and engagement patterns. Specifically, it aims to:
+\begin{enumerate}
+\item Determine an appropriate approach for incorporating users' preferences and previous engagement into personalized recommendations for recreational activities and potential companions;
+\item Design and implement a personalized recommendation platform that utilizes users' preferences and previous engagement to recommend relevant recreational activities and potential companions;
+\item Design and implement a database structure that organizes and maintains user preferences, recreational activity information, engagement records, and interaction logs to support personalized recommendations, evaluations, and future enhancements to the platform; and
+\item Evaluate the technical functionality, usability, usefulness, and perceived relevance of the platform in helping UPLB students discover recreational activities and potential companions.
+\end{enumerate}
+
+\subsection{Scope and Limitations}
+This study focuses on the development and evaluation of IskaSama, a personalized recommendation mobile application for UPLB students. The platform will use user preferences and engagement data to recommend recreational activities, potential companions, and activities to join again with previous companions. It will notify users of new activities that match their profiles, provide simple messaging for the participants of each activity, and store user profiles, preferences, activities, engagement records, and interaction logs in its database. In this study, a \textit{user} is a UPLB student who signs in with a UP Mail account, an administrator, or the super administrator, and a \textit{kasama} is another student who hosts or joins the same activity. Administrators will manage student accounts, review user and safety reports, remove posts, suspend, ban, or delete accounts, and review content flagged for personally identifiable information (PII). The super administrator will generate investigation and summary reports from the logs by user, time period, place, or activity type, monitor the platform through an engagement dashboard, and manage the administrator accounts. Since students will meet in different places, the design also considers their safety. After each activity, participants will answer a post-event evaluation on whether it took place as posted, whether they felt safe, and whether they would join the host again, and will describe what happened whenever they answer no. These answers will build a trust indicator for each host, raise safety reports, and be used in the recommendations. Every post, join, change to an activity, report, and administrator action will be kept in logs that students cannot change, so that what happened can be traced when a report is investigated.
+
+The evaluation will cover the platform's technical functionality, usability, usefulness, and perceived relevance of its recommendations. Technical testing will check whether the features and database work as intended and how efficiently the recommendations are computed. Preliminary testing with ten to fifteen students will compare three sets of weights, and the best-performing set will be used in a one-month testing period with UPLB students selected through purposive sampling. Interaction logs and tester feedback will show how activities are posted, seen, and discovered through the recommended feed. Usefulness and relevance will be measured from how often testers open and join recommended activities, together with their feedback and end-of-test ratings, and usability will be measured with the System Usability Scale (SUS). Messaging will not be evaluated, and the administrator and super administrator features will be used by the researcher and checked through technical testing only. The safety features (post-event evaluation, host trust indicator, safety reminders, safety reports, and investigation reports) are considered in the design but will not be tested in this study; testing whether they identify unsafe activities and hosts, help students decide whom to join, and support actual investigations is left for future work. The study is limited to UPLB students and to Android devices. Other UP constituents, such as alumni, faculty, and staff, as well as student organizations and other stakeholders, will not be users in this study, but since each account stores its role with its own permissions, other kinds of users can be added in future work without changing the database structure. The recommendations will depend on how actively testers post and join activities, and new users may receive less personalized recommendations until they build an engagement history. Joining will be first-come, first-served, without waitlists, so an activity may not reach its intended number of participants. The platform cannot guarantee the physical safety of its users, serious incidents will still be referred to the proper university offices, and a new host will have no trust indicator until they have hosted an activity. The PII check will look for patterns such as mobile numbers, e-mail addresses, and links, so it may miss some personal information, which students can still report. The results will be limited to the testing period and the participating students and will not establish long-term participation, improvements in health and well-being, or the applicability of the platform to other universities.
+
+\clearpage
+% =====================================================================
+\section{REVIEW OF RELATED LITERATURE}
+% =====================================================================
+
+\subsection{Social Support and Student Physical Activity}
+Social support is a consistent correlate of physical activity among university students. A meta-analysis by Wang et al.~\cite{Wang2024} found that social support, particularly from friends, is significantly associated with students' physical activity. In the Philippines, only 32.8\% of 1,706 college students surveyed engaged in regular physical activity, and lack of time was the most frequently cited reason for inactivity~\cite{Acampado2018}. These findings suggest that reducing the time and effort required to find activities and companions is a practical means of supporting student participation.
+
+\subsection{Recommender Systems}\label{sec:rrl-recsys}
+Recommender systems are software tools and techniques that suggest items likely to be of value to a particular user, such as products, movies, events, or even other people~\cite{Ricci2015}. To generate these suggestions, they model user preferences from two forms of feedback: explicit feedback, in which users state their preferences directly, and implicit feedback, which is inferred from user behavior, such as the items they select~\cite{Isinkaye2015}.
+
+These systems are commonly classified into three types~\cite{Burke2002}. Content-based filtering recommends items whose attributes match a user's interests~\cite{Lops2011}. Collaborative filtering recommends items favored by users with similar preferences; however, its performance degrades when ratings are sparse, a situation common in newly deployed systems and among new users~\cite{AlBashiri2017}. Knowledge-based filtering, by contrast, recommends items by applying rules that relate item attributes to a user's stated requirements, and therefore does not require a rating history~\cite{Burke2000}. The difficulty of generating recommendations for users without prior history is known as the \emph{cold-start} problem, and eliciting preferences directly from new users is a common strategy to mitigate it~\cite{Abdullah2021}.
+
+These approaches may also be combined into hybrid systems. In a weighted hybrid, each component produces a score for an item, and the final score is computed as a weighted sum of these component scores~\cite{Burke2002}. This weighted-sum formulation, grounded in multi-attribute utility theory, is also the standard means by which knowledge-based recommenders rank items~\cite{FelfernigBurke2008,KeeneyRaiffa1976}. The weights may be derived from the importance that users assign to each attribute; where only an ordinal ranking of the attributes is available, rank order centroid (ROC) weighting can convert that ranking into numerical weights~\cite{Barron1996}. In a UPLB special problem, Maa\~{n}o and Mercado~\cite{Maano2025} developed a Filipino movie recommender that integrated content-based, collaborative, and knowledge-based filtering, assigning a justified weight to each movie feature. Of the three components, collaborative filtering yielded the fewest usable recommendations, as users had rated too few movies. As IskaSama will begin without existing user data, it adopts a weighted hybrid of knowledge-based and content-based filtering in place of collaborative filtering. Moreover, rather than assuming that any single set of weights is correct, it evaluates and compares several alternative weighting schemes.
+
+\subsection{Activity and Companion Recommendation}
+Recommending events is harder than recommending regular items because events are short-lived and cannot collect ratings before they happen~\cite{Macedo2015}. Studies on event platforms found that event recommendations improve when they use the user's preferences and previous participation~\cite{Bok2021,ChenSun2016}. These are the two inputs that IskaSama uses.
+
+Recommending a companion is different because the item being recommended is a person, so the match must suit both users~\cite{Palomares2021}. Tu et al.~\cite{Tu2015} recommended activity partners together with activities, and PRO-Fit recommended both workouts and workout partners~\cite{Dharia2016}. The similarity of two users' interests can be measured with the Jaccard coefficient, which divides the number of shared interests by the total number of distinct interests of both users~\cite{Jaccard1912}. These systems, however, focus on finding new partners and were not designed for a single university. Recommending activities to join again with previous companions remains less explored.
+
+\subsection{Supporting Features}
+Each feature of IskaSama is supported by related studies or by findings from the earlier Looking for Kasama study.
+
+\textit{UP Mail verification and student profiles.} Users sign in with their UP Mail accounts, and each user has a visible student profile. Lampe et al.~\cite{Lampe2007} found that profile information acts as a signal that helps users judge people they do not know, and Resnick et al.~\cite{Resnick2000} showed that reputation information helps strangers decide whom to trust. These features address the hesitation toward anonymous posts reported in the earlier study~\cite{Amor2026}.
+
+\textit{Structured activity listings, search, and filter.} Every activity post must include its type, date, time, location, skill level, and number of slots. Complete details are needed for recommendation, since event recommenders rely on attributes such as time and location to judge whether an event suits a user~\cite{Macedo2015}. Requiring these details, and allowing users to search and filter by them, also addresses the missing information and the lack of filtering that students reported on Facebook pages~\cite{Amor2026}.
+
+\textit{Preferences, skill level, and availability.} At sign-up, users choose their interests and, optionally, a skill level for each interest, which form the profile used in content-based filtering~\cite{Lops2011}. Skill level is included because students named skill compatibility and beginner-friendly activities as conditions for joining~\cite{Amor2026}. Users may also mark the days and times when they are usually free, since lack of time is the main reason students give for not being active~\cite{Acampado2018}. Skill level and availability are kept private, so students are not labeled by their level, and are used only to rank the user's own recommendations, following the principle of proportionality in the Data Privacy Act, which allows only the personal data needed for a stated purpose to be processed~\cite{RA10173}.
+
+\textit{Companion suggestions and previous companions.} Suggesting companions with similar interests follows studies showing that grouping users by their activities and interests supports social recommendations~\cite{Harper2007}. Each join is also saved as engagement history, which shows who joined the same activities. This allows IskaSama to suggest activities to join again with previous companions, since relevant recommendations can encourage users to keep participating on a platform~\cite{Maslowska2022}.
+
+\textit{In-app notifications.} Notifications tell users about new activities that match their profiles, but they must be used carefully. In an experiment with 17,500 users of a retail application, sending more non-personalized push notifications led to more uninstalls and fewer opens~\cite{Wohllebe2021}. IskaSama therefore notifies users only of activities that match their interests and rank among their top recommendations, and it limits notifications to three per day.
+
+\textit{Activity messaging.} Each activity has a simple message thread for the host and its participants. Students in the earlier study described last-minute cancellations that left them without a replacement partner~\cite{Amor2026}, and a shared thread gives participants a direct way to coordinate such changes.
+
+\textit{Post-event evaluation and host trust.} Meeting strangers from an online platform carries risk, and reputation systems address this by collecting feedback on past interactions so that users can judge whom to trust~\cite{Resnick2000}. Events cannot be rated before they take place~\cite{Macedo2015}, but participants can evaluate them afterward, and answers that users give directly are explicit feedback, which is more precise than feedback inferred from behavior~\cite{Isinkaye2015}. IskaSama therefore asks participants after each activity whether it took place as posted, whether they felt safe, and whether they would join the host and the other participants again, and asks them to describe what happened whenever they answer no. The answers form a trust indicator for each host, so that students can tell whether a host is legitimate before joining, and an answer that a participant did not feel safe is sent to the administrators as a safety report.
+
+\textit{User levels and account management.} Since IskaSama connects students who may not know each other, administrators can ban accounts that misuse the platform, which supports the trust that verified identities are meant to build~\cite{Resnick2000}. The user levels follow role-based access control, in which permissions are given to roles instead of to individual users, and a senior role can inherit the permissions of a junior role~\cite{Sandhu1996}. This separates moderating the platform from monitoring it, and other kinds of users can be added later by adding roles.
+
+\textit{Personal information protection.} Activity posts, profiles, and messages may contain personally identifiable information (PII), such as mobile numbers or personal social media accounts. The Data Privacy Act requires that personal data be protected against unauthorized processing and disclosure~\cite{RA10173}. IskaSama therefore flags content that appears to contain PII so that an administrator can review and remove it.
+
+\textit{Safety logs and reports.} Interaction logs show how users actually act on the recommendations~\cite{Shani2011}. In IskaSama, the same logs also serve safety: since every post, join, change to an activity, report, and administrator action is recorded and cannot be changed by students, they show who was in which activity, where, and when. When a safety report is filed, these records can be gathered into an investigation report, and they are also summarized by user, time, place, and activity type so that the platform can be monitored and problems can be found early.
+
+\subsection{Evaluation of Recommender Systems}
+Recommenders that learn from user history are more realistically evaluated with real users over a period of time, since this shows how users actually act on the recommendations, such as how often they open and join recommended items~\cite{Shani2011}. During such a period, recommendation quality can be measured by how often the activities users joined were among those recommended to them~\cite{Cremonesi2010}, and feedback diaries can capture problems as they happen~\cite{Bolger2003}. Usability is commonly measured with the System Usability Scale (SUS)~\cite{Brooke1996}, where a score of 68 is considered average~\cite{LewisSauro2018}.
+
+IskaSama applies these established methods to the UPLB setting. It combines knowledge-based and content-based filtering in a weighted score, compares three sets of weights, matches companions by shared interests, suggests activities to join again with previous companions, and is evaluated through a one-month testing period with UPLB students.
+
+\clearpage
+% =====================================================================
+\section{METHODOLOGY}
+% =====================================================================
+UPLB students currently look for recreational activities and companions through general Facebook pages, which do not suggest activities that suit them. This section describes how IskaSama will be built and evaluated to address this problem. Objective~1 is addressed by the recommendation approach in Section~\ref{sec:rec} and the comparison of weight sets in preliminary testing, Objective~2 by the development tools, features, and use case diagrams in Sections~\ref{sec:tools}, \ref{sec:features}, and \ref{sec:usecase}, Objective~3 by the database design in Section~\ref{sec:db}, and Objective~4 by the testing and evaluation in Section~\ref{sec:testing}.
+
+\subsection{Development Tools}\label{sec:tools}
+\noindent IskaSama will be developed on a machine with the following specifications:
+\begin{itemize}
+\item Operating System: Windows 11 Home (64-bit)
+\item Processor: 12th Gen Intel Core i9-12900H @ 2.90GHz
+\item Memory: 16 GB RAM
+\item Graphics: NVIDIA GeForce RTX 3060 Laptop GPU (6 GB)
+\item Storage: 256 GB
+\end{itemize}
+
+\noindent The following software development tools and technologies will be utilized during the development of the application:
+
+\subsubsection{Environment}
+\begin{itemize}
+\item Visual Studio Code - A free source code editor that supports Flutter development through extensions, with built-in debugging and version control.
+\item Android Studio - The official development environment for Android, used for its device emulator and for building the Android version of the application.
+\end{itemize}
+
+\subsubsection{Technologies}
+\begin{itemize}
+\item Flutter - An open-source framework by Google for building mobile applications using the Dart programming language.
+\item Firebase Authentication - A Google service for signing in users, used for Google sign-in limited to UP Mail accounts.
+\item Cloud Firestore - A cloud-hosted NoSQL database that stores data and syncs it across users' devices in real time.
+\end{itemize}
+Recommendations will be computed inside the application, so no separate recommendation server will be needed. The administrator and super administrator features will be part of the same application and will be shown only to accounts with those roles.
+
+\subsection{Features and Users}\label{sec:features}
+IskaSama will have three user levels, following role-based access control~\cite{Sandhu1996}: \textit{students}, who can both host and join activities; \textit{administrators}, who moderate accounts and content and protect personal information; and the \textit{super administrator}, who monitors the platform and manages the administrator accounts. The super administrator also has all the permissions of an administrator. Since every account stores its role, new user levels, such as alumni or student organizations, can be added in future work by adding a role and its permissions.
+
+\subsubsection{Student features}
+\begin{itemize}
+    \item \textit{Sign-in and profile.} Students sign in with their UP Mail accounts, and each student has a visible profile showing their name, college, interests, and, for hosts, their host trust indicator.
+    \item \textit{Preferences.} Students choose their interests and, optionally, a skill level for each interest and the days and times when they are usually free. Students who do not want to give a skill level can choose \textit{Any}. Skill level and availability are kept private and are used only for the student's own recommendations.
+    \item \textit{Activity posting.} Every post must include the activity type, date, time, location, skill level, and number of slots.
+    \item \textit{Explore, search, and filter.} Students can browse all open activities and filter them by type, date, location, and skill level.
+    \item \textit{Join and leave.} Students join activities on a first-come, first-served basis, and the remaining slots update automatically.
+    \item \textit{Recommended feed.} Open activities are ranked for each student based on their preferences and history.
+    \item \textit{Suggested companions.} Students with similar interests are suggested as possible companions.
+    \item \textit{Previous companions.} Upcoming activities that a student can join again with people they joined before are listed in a separate section.
+    \item \textit{Notifications.} Students receive in-app alerts for new activities that match their profiles.
+    \item \textit{Activity messaging.} Each activity has a message thread for the host and its participants.
+    \item \textit{Activity outcome and post-event evaluation.} After an activity, the host records whether it pushed through and how many attended. Each participant is then asked whether they attended, whether the activity took place as posted (the same activity, place, and time), whether they felt safe, and whether they would join an activity by this host again. They can also rate the activity from 1 to 5 and say whether they would join each of the other participants again. Whenever a participant answers no, they must write a short description: why they did not attend, where and when the activity actually took place or what was different, what made them feel unsafe, or why they would not join the host or a participant again. Every participant can also describe their experience of the activity in their own words. The answers are private. An answer that the participant did not feel safe, or that the activity did not take place as posted, creates a safety report for the administrators, and the answers are also used in the recommendations (Sections~\ref{sec:constraint} and \ref{sec:prev}).
+    \item \textit{Host trust indicator.} Each activity post and host profile shows how many activities the host has completed and the share of participants who said these took place as posted and that they felt safe. A host with no completed activities is labeled as a new host. This helps students judge whether a host is legitimate and can be trusted before joining.
+    \item \textit{Safety reminders.} Before joining their first activity, students are reminded to meet in public places, to tell a friend where they are going, and how to report a safety concern.
+    \item \textit{Reporting.} Students can report a user or an activity that breaks the community guidelines, such as a fake or offensive post, and can report a safety concern during or after an activity.
+    \item \textit{Account deletion.} Students can delete their own account from their profile settings.
+\end{itemize}
+
+\wireframe{wireframes/signin-preferences.png}{Wireframes of the sign-in and preferences screens}{fig:wf-signin}
+
+\wireframe{wireframes/foryou-explore.png}{Wireframes of the recommended feed and Explore screens}{fig:wf-feed}
+
+\subsubsection{Administrator features}
+\begin{itemize}
+    \item \textit{Account management.} Administrators can view and search all student accounts.
+    \item \textit{Account deletion.} An administrator can delete an account after a serious violation. Deleting an account removes the student's profile, preferences, availability, and messages, while the student's logs are kept only under an anonymous ID for the evaluation.
+    \item \textit{Account banning.} An administrator can suspend or ban an account that violates the community guidelines, such as through harassment or fake activity posts. A banned student cannot sign in, and the reason and date of the ban are recorded in the logs as an administrator action.
+    \item \textit{Report review and post removal.} Administrators review reports submitted by students and safety reports raised by post-event evaluations, with safety reports shown first. Each safety report includes the participant's own description of what happened. They can remove activity posts that violate the guidelines and can ask the super administrator for an investigation report. A suspended or banned host's upcoming activities are cancelled, and their participants are notified.
+    \item \textit{PII review and redaction.} When an activity post, profile, or message is saved, it is checked for patterns that suggest personally identifiable information, such as mobile numbers, e-mail addresses other than UP Mail, and links to personal social media accounts. Flagged content appears in a review queue, where an administrator can redact the information, keep the content if it is not PII, or remove it. Administrators see message contents only when a message is flagged or reported, and each decision is recorded as an administrator action.
+\end{itemize}
+
+\subsubsection{Super administrator features}
+\begin{itemize}
+    \item \textit{Engagement dashboard.} A dashboard shows graphs of daily and weekly active users, activities posted and joined per week, joins by source (recommended feed, Explore, previous companions, or notifications), the most popular activity types, and the share of notifications opened.
+    \item \textit{Data logging.} Every activity posted, change to an activity's place, date, or time, join and leave, recommendation shown, activity opened, notification, post-event evaluation, report, and administrator action is recorded with its time. Students can add log records but cannot read, change, or delete them, so the logs form a record that can be traced. The super administrator can view and filter these logs and export them as a spreadsheet file.
+    \item \textit{Investigation reports.} When a safety report needs to be investigated, the super administrator can generate an investigation report from the logs, starting from the report, a user, or a place and time range (Table~\ref{tab:reports}). It gathers the activity's details and their changes, the host and participants, when each joined or left, attendance, post-event answers and the participants' descriptions, related reports, the activity's messages, and the administrator actions taken. Each investigation report must be linked to a safety report, and generating or exporting one is itself logged. The report can be exported as a PDF to be referred to the proper university offices. Fig.~\ref{fig:wf-safety} shows the post-event evaluation and investigation report screens.
+    \item \textit{Summary reports.} The super administrator can generate summary reports from the logs by user, time period, place, or activity type, as shown in Table~\ref{tab:reports}, and export them as PDF or spreadsheet files. These include safety counts, such as the number of safety reports per place, so that places or hosts with repeated concerns can be spotted.
+    \item \textit{Administrator management.} The super administrator can give or remove the administrator role and can view every administrator action.
+\end{itemize}
+
+\textit{Log and engagement analysis.} Since every recommendation shown, activity opened, join, and post-event evaluation is logged, the summary reports can follow each activity from the time it is shown to the time it is attended. For each source, they show the share of shown activities that are opened, the share of opened activities that are joined, and the share of joins that are attended. They also show how many students return each week, the days, time blocks, and places where activities are most often posted and filled, and how often the same students join activities together again. These reports help the super administrator find problems early, such as places where activities often do not push through, and the same data are used in the evaluation (Section~\ref{sec:testing}).
+
+\begin{table}[H]
+\centering
+\caption{Reports that the super administrator can generate}
+\label{tab:reports}
+\singlespacing
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{1.1in} p{1.5in} p{3.5in}}
+\hline\hline
+\textbf{Report} & \textbf{Filter} & \textbf{Contents} \\
+\hline
+Investigation & A safety report, a user, or a place and time range & Activity details and their changes; host and participants; join, leave, and attendance times; post-event answers; related reports; the activity's messages; and administrator actions \\
+By user & One student & Activities hosted and joined, attendance, host trust indicator, user and safety reports filed and received, and administrator actions on the account \\
+By time period & Day, week, month, or a chosen range & Active and returning users; activities posted, joined, done, and cancelled; joins by source; and notifications opened \\
+By place & Location & Activities posted and done, participants, share of joins attended, safety reports, average rating, and the busiest days and time blocks \\
+By activity type & Activity type & Activities posted and done, participants, share of joins attended, average rating, and the number of students interested in the type \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\wireframe{wireframes/admin-dashboard.png}{Wireframes of the super administrator's dashboard and data logs screens}{fig:wf-admin}
+
+\wireframe{wireframes/reports-pii.png}{Wireframes of the super administrator's summary report screen and an administrator's PII review screen}{fig:wf-reports}
+
+\wireframe{wireframes/safety.png}{Wireframes of a student's post-event evaluation screen and the super administrator's investigation report screen}{fig:wf-safety}
+
+\subsection{Database Design}\label{sec:db}
+The data will be stored in Cloud Firestore, and the database will consist of nine entities. Fig.~\ref{fig:erd} shows the entity-relationship diagram of IskaSama.
+
+The \textit{User} entity represents a UPLB student, an administrator, or the super administrator who signed in with a UP Mail account. Its role is student, administrator, or super administrator, which decides what the account can do, and its account status is active, suspended, or banned. Every student can both host and join activities. A user's availability is stored here but can be read only by its owner, together with the time the user last opened the application, which is used for notifications.
+
+The \textit{Preference} entity stores each interest of a user together with the skill level for that interest, which may be \textit{Any}. These records are the user's explicit input to the recommendations.
+
+The \textit{Activity} entity represents a posted recreational activity. It stores the details required in every post, the time it was posted, the number of remaining slots, its status (open, full, done, cancelled, or removed), and the attendance recorded by the host after the activity.
+
+The \textit{Participation} entity records which user joined which activity, when, and from which part of the application. It resolves the many-to-many relationship between users and activities and serves as the engagement history used to find previous companions.
+
+The \textit{Evaluation} entity stores a participant's post-event evaluation of a done activity: whether they attended, whether it took place as posted, whether they felt safe, whether they would join the host again, their rating from 1 to 5, the participants they would not join again, the descriptions they wrote for each answer of no, and their description of the experience. Each evaluation can be read only by its author and by the super administrator during an investigation. Other users see only the host trust indicator computed from all evaluations.
+
+The \textit{Message} entity stores the messages in each activity's thread, and the \textit{Notification} entity stores the notifications created for each user together with the score of the activity and whether they were opened.
+
+The \textit{Report} entity stores each report filed by a student about another user, an activity, or a message, each safety report raised by a post-event evaluation, and each PII flag created by the application. It stores the type of report, the reason, the administrator who reviewed it, and its status (pending, under investigation, dismissed, redacted, or acted on).
+
+The \textit{Log} entity records each activity posted, change to an activity, join and leave, recommendation shown, activity opened, notification event, post-event evaluation, report, and administrator action, with its time and details. It is the data used in investigation reports, the evaluation, the engagement dashboard, and the summary reports. Security rules will allow students to add log records but not to read, change, or delete them, and only the super administrator will be able to view and export them. If an account under investigation is deleted, its records are kept until the investigation is closed.
+
+\begin{figure}[H]
+\centering
+\linespread{1}\selectfont
+\resizebox{!}{0.55\textheight}{%
+\begin{tikzpicture}[font=\footnotesize,
+  ent/.style={draw, inner sep=0pt, fill=white},
+  rel/.style={draw, diamond, aspect=2.2, inner sep=1pt, fill=white, font=\scriptsize},
+  card/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+\newcommand{\ent}[2]{\begin{tabular}{@{\ }l@{\ \ }l@{\ }}\multicolumn{2}{c}{\rule{0pt}{2.4ex}\textbf{#1}}\\[1pt]\hline\rule{0pt}{2.4ex}#2\end{tabular}}
+\node[ent] (user) at (7,0) {\ent{User}{PK & user\_id\\ & up\_mail\\ & name\\ & college\\ & role\\ & account\_status\\ & availability (private)\\ & last\_opened\_at\\ & created\_at}};
+\node[ent] (pref) at (0,0) {\ent{Preference}{PK & preference\_id\\ FK & user\_id\\ & activity\_type\\ & skill\_level}};
+\node[ent] (log) at (14,0) {\ent{Log}{PK & log\_id\\ FK & user\_id\\ FK & activity\_id\\ & event\\ & details\\ & source\\ & rank, score\\ & timestamp}};
+\node[ent] (act) at (7,-7.6) {\ent{Activity}{PK & activity\_id\\ FK & host\_id\\ & activity\_type\\ & date\_time\\ & location\\ & skill\_level\\ & total\_slots\\ & remaining\_slots\\ & status\\ & attendance\\ & created\_at}};
+\node[ent] (part) at (0,-4.8) {\ent{Participation}{PK & participation\_id\\ FK & user\_id\\ FK & activity\_id\\ & joined\_at\\ & source}};
+\node[ent] (noti) at (14,-4.8) {\ent{Notification}{PK & notification\_id\\ FK & user\_id\\ FK & activity\_id\\ & score\\ & sent\_at\\ & opened}};
+\node[ent] (msg) at (0,-10.2) {\ent{Message}{PK & message\_id\\ FK & activity\_id\\ FK & sender\_id\\ & content\\ & sent\_at}};
+\node[ent] (rep) at (14,-10.6) {\ent{Report}{PK & report\_id\\ FK & reporter\_id\\ FK & reported\_user\_id\\ FK & activity\_id\\ FK & message\_id\\ FK & reviewed\_by\\ & type\\ & reason\\ & status\\ & created\_at}};
+\node[ent] (eval) at (7,-14.6) {\ent{Evaluation}{PK & evaluation\_id\\ FK & participation\_id\\ & attended\\ & as\_posted\\ & felt\_safe\\ & host\_again\\ & reasons (text)\\ & rating\\ & not\_again (private)\\ & experience (text)\\ & submitted\_at}};
+% relationships
+\draw (user) -- node[rel]{has} node[card, pos=0.12]{1} node[card, pos=0.88]{N} (pref);
+\draw (user) -- node[rel]{generates} node[card, pos=0.12]{1} node[card, pos=0.88]{N} (log);
+\draw (user) -- node[rel]{hosts} node[card, pos=0.1]{1} node[card, pos=0.9]{N} (act);
+\draw (user) -- node[rel]{joins} node[card, pos=0.15]{1} node[card, pos=0.85]{N} (part);
+\draw (act) -- node[rel]{has} node[card, pos=0.15]{1} node[card, pos=0.85]{N} (part);
+\draw (user) -- node[rel]{receives} node[card, pos=0.15]{1} node[card, pos=0.85]{N} (noti);
+\draw (act) -- node[rel]{about} node[card, pos=0.15]{1} node[card, pos=0.85]{N} (noti);
+\draw (act) -- node[rel]{contains} node[card, pos=0.15]{1} node[card, pos=0.85]{N} (msg);
+\draw (act) -- node[rel]{concerns} node[card, pos=0.15]{1} node[card, pos=0.85]{N} (rep);
+\draw (user) -- node[rel, pos=0.42]{files} node[card, pos=0.15]{1} node[card, pos=0.92]{N} (rep);
+\draw (part.west) -- ++(-0.7,0) |- node[rel, pos=0.75]{evaluated in} node[card, pos=0.06]{1} node[card, pos=0.97]{0..1} (eval.west);
+\end{tikzpicture}}
+\caption{Entity-relationship diagram of IskaSama}
+\label{fig:erd}
+\end{figure}
+
+\subsection{Use Case Diagrams}\label{sec:usecase}
+Fig.~\ref{fig:usecase} shows the use case diagram of the students. Every student can sign in, set preferences and availability, find and join activities, view recommendations and companions, receive notifications, message the participants of joined activities, evaluate past activities, view a host's trust indicator, report users, activities, or safety concerns, and delete their own account. A student who posts an activity becomes its \textit{host}, who can also edit or cancel the activity and record its outcome. Fig.~\ref{fig:usecase-admin} shows the use case diagram of the administrator and the super administrator. The super administrator inherits every use case of an administrator.
+
+\begin{figure}[H]
+\centering
+\linespread{1}\selectfont
+\resizebox{0.6\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize,
+  uc/.style={draw, ellipse, align=center, minimum width=5.4cm, minimum height=0.8cm, inner sep=1pt},
+  actor/.pic={\draw (0,0.55) circle (0.2); \draw (0,0.35) -- (0,-0.25); \draw (-0.35,0.15) -- (0.35,0.15); \draw (0,-0.25) -- (-0.3,-0.7); \draw (0,-0.25) -- (0.3,-0.7);}]
+\draw[rounded corners=3pt] (-3.0,1.0) rectangle (9.0,-11.9);
+\node[font=\small\bfseries] at (3.0,0.6) {IskaSama};
+\foreach \t [count=\i] in {Sign in with UP Mail, Set preferences, Browse and filter activities, View recommended feed, Join or leave an activity, View suggested companions, View previous companions, Receive notifications, Message participants, Evaluate a past activity, {Report a user, activity,\\ or safety concern}, Delete own account}
+  \node[uc] (s\i) at (0,{-0.05-(\i-1)*1.0}) {\t};
+\foreach \t [count=\i] in {Post an activity, Edit or cancel an activity, Record activity outcome}
+  \node[uc] (h\i) at (6.0,{-2.55-(\i-1)*1.5}) {\t};
+\pic at (-4.9,-5.5) {actor}; \node at (-4.9,-6.45) {Student};
+\pic at (10.3,-4.0) {actor}; \node at (10.3,-4.95) {Host};
+\foreach \i in {1,...,12} \draw (-4.65,-5.2) -- (s\i.west);
+\foreach \i in {1,...,3} \draw (10.05,-3.7) -- (h\i.east);
+% a host is a student (generalization)
+\draw[-{Triangle[open,length=2.4mm,width=2.4mm]}] (10.3,-5.3) |- (3.0,-12.5) -| (-4.9,-6.7);
+\end{tikzpicture}}
+\caption{Use case diagram of the students}
+\label{fig:usecase}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\linespread{1}\selectfont
+\resizebox{0.65\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize,
+  uc/.style={draw, ellipse, align=center, minimum width=5.4cm, minimum height=0.8cm, inner sep=1pt},
+  actor/.pic={\draw (0,0.55) circle (0.2); \draw (0,0.35) -- (0,-0.25); \draw (-0.35,0.15) -- (0.35,0.15); \draw (0,-0.25) -- (-0.3,-0.7); \draw (0,-0.25) -- (0.3,-0.7);}]
+\draw[rounded corners=3pt] (-3.0,1.0) rectangle (9.0,-6.9);
+\node[font=\small\bfseries] at (3.0,0.6) {IskaSama};
+\foreach \t [count=\i] in {Sign in with UP Mail, View and search accounts, Review user and safety reports, Review flagged PII, {Redact or remove content}, Suspend or ban accounts, Delete accounts}
+  \node[uc] (a\i) at (0,{-0.05-(\i-1)*1.0}) {\t};
+\foreach \t [count=\i] in {Generate investigation reports, View and export data logs, Generate summary reports, View engagement dashboard, Manage administrators, View administrator actions}
+  \node[uc] (p\i) at (6.0,{-0.3-(\i-1)*1.15}) {\t};
+\pic at (-5.2,-3.0) {actor}; \node at (-5.2,-3.95) {Administrator};
+\pic at (11.2,-3.0) {actor}; \node[align=center] at (11.2,-4.15) {Super\\administrator};
+\foreach \i in {1,...,7} \draw (-4.95,-2.7) -- (a\i.west);
+\foreach \i in {1,...,6} \draw (10.95,-2.7) -- (p\i.east);
+% the super administrator inherits the use cases of an administrator (generalization)
+\draw[-{Triangle[open,length=2.4mm,width=2.4mm]}] (11.2,-4.7) |- (3.0,-7.5) -| (-5.2,-4.3);
+\end{tikzpicture}}
+\caption{Use case diagram of the administrator and the super administrator}
+\label{fig:usecase-admin}
+\end{figure}
+
+\subsection{Recommendation Approach}\label{sec:rec}
+IskaSama will build on established recommendation methods and add its own attributes and weights, which will be tested against alternatives. The approach was chosen from the recommender system techniques compared in the Review of Related Literature (Section~\ref{sec:rrl-recsys}). Collaborative filtering was not chosen since it needs a history of ratings, which a new platform does not have~\cite{AlBashiri2017,Maano2025}. Knowledge-based and content-based filtering work from the student's stated preferences and the activity's details, so they can give recommendations from the first day. IskaSama will therefore combine them in a weighted hybrid~\cite{Burke2002}, with engagement history added as one of the attributes. Fig.~\ref{fig:engine} shows the inputs and outputs of the recommendation engine.
+
+\begin{figure}[H]
+\centering
+\linespread{1}\selectfont
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm},
+  arr/.style={-{Stealth[length=1.8mm]}}]
+\node[box, text width=3.3cm] (pref) at (-2.05,0) {User preferences\\[-1pt] {\scriptsize interests, skill, availability}};
+\node[box, text width=3.3cm] (hist) at (2.05,0) {Engagement history\\[-1pt] {\scriptsize joins, post-event evaluations}};
+\node[box, text width=7.7cm, fill=gray!12] (eng) at (0,-1.55) {Recommendation engine\\[-1pt] {\scriptsize filter $\rightarrow$ weighted score $\rightarrow$ ranking}};
+\node[box, text width=1.65cm] (feed) at (-3.12,-3.15) {For You\\feed};
+\node[box, text width=1.65cm] (comp) at (-1.04,-3.15) {Suggested\\companions};
+\node[box, text width=1.65cm] (prev) at (1.04,-3.15) {Previous\\companions};
+\node[box, text width=1.65cm] (noti) at (3.12,-3.15) {In-app\\notifications};
+\draw[arr] (pref) -- (pref |- eng.north);
+\draw[arr] (hist) -- (hist |- eng.north);
+\foreach \n in {feed,comp,prev,noti} \draw[arr] (eng.south -| \n) -- (\n);
+\end{tikzpicture}
+\caption{Inputs and outputs of the IskaSama recommendation engine}
+\label{fig:engine}
+\end{figure}
+
+\subsubsection{Constraint-based filtering}\label{sec:constraint}
+Following constraint-based recommendation~\cite{FelfernigBurke2008}, an activity is removed if it is full, has already taken place, has already been joined by the student, is hosted by the student, was removed by the administrator, or is hosted by a suspended or banned account. For safety, an activity is also left out of the recommended feed, the previous companions section, and notifications while its host has a pending safety report, so that the platform does not promote a host who is under review. The activity stays in Explore with its host trust indicator, so a false report does not hide it completely, and an administrator reviews the report. The host trust indicator is not added to the score, since a new host has no evaluations yet and would be ranked lower for that reason alone. Instead, it is shown on every activity so that students can judge the host themselves.
+
+\subsubsection{Activity score}
+Each remaining activity is given a score from 0 to 100 using a weighted sum, the form used to rank items in multi-attribute utility theory~\cite{FelfernigBurke2008,KeeneyRaiffa1976}:
+\begin{equation}
+S = w_I\,I + w_K\,K + w_T\,T + w_C\,C
+\label{eq:activity}
+\end{equation}
+where the four attributes are described in Table~\ref{tab:activity} and the weights add up to 100. Skill fit compares the student's level $\ell_u$ with the activity's level $\ell_a$ on a three-level scale (beginner = 1, intermediate = 2, advanced = 3):
+\begin{equation}
+K = 1 - \frac{|\ell_u - \ell_a|}{2}
+\label{eq:skill}
+\end{equation}
+which gives 1 for the same level, 0.5 for adjacent levels, and 0 for levels two apart.
+
+\begin{table}[H]
+\centering
+\caption{Attributes of the activity score}
+\label{tab:activity}
+\begin{tabular}{p{1.6in} p{4.5in}}
+\hline\hline
+\textbf{Attribute} & \textbf{Value} \\
+\hline
+Interest, $I$ & 1 if the activity type is one of the student's interests; otherwise 0 \\
+Skill fit, $K$ & 1 if the activity is for all levels; otherwise 0.5 if the student chose \textit{Any}, left skill level blank, or has no interest in the activity type; otherwise from (\ref{eq:skill}) \\
+Schedule fit, $T$ & 1 if the activity falls within the student's free times; 0.5 if availability is blank; otherwise 0 \\
+Previous companion, $C$ & 1 if a previous companion (Section~\ref{sec:prev}) has joined the activity; otherwise 0 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+Interest and skill fit are content-based attributes, schedule fit is a knowledge-based attribute, and the previous-companion attribute brings in engagement history. Availability is divided into time blocks, each a day of the week combined with morning (6:00 to 11:59), afternoon (12:00 to 17:59), or evening (18:00 to 22:00). An activity counts toward the block in which it starts, and activities before 6:00 or after 22:00 count as morning or evening.
+
+\subsubsection{Weight sets}
+Three sets of weights will be compared, as shown in Table~\ref{tab:weights}. Set~A follows the findings of the earlier Looking for Kasama study~\cite{Amor2026}: activity type is the first detail students filter by, skill-level compatibility was frequently cited as a condition for deciding whether to join, and scheduling conflicts were one of several difficulties in finding a companion. The previous-companion attribute is given the smallest weight because joining an activity together once does not guarantee that two students are compatible. Set~B gives every attribute the same weight and serves as the baseline, showing what happens when no attribute is prioritized. Set~C uses the same order as Set~A but computes the weights with rank order centroid weighting, a published method for converting a ranking of attributes into weights~\cite{Barron1996}. The set that performs best in preliminary testing will be used in the one-month testing period and will stay fixed throughout it.
+
+\begin{table}[htbp]
+\centering
+\caption{Weight sets to be compared}
+\label{tab:weights}
+\begin{tabular}{l c c c c}
+\hline\hline
+\textbf{Weight set} & $w_I$ & $w_K$ & $w_T$ & $w_C$ \\
+\hline
+A: Looking for Kasama order & 40 & 25 & 20 & 15 \\
+B: Equal weights (baseline) & 25 & 25 & 25 & 25 \\
+C: Rank order centroid & 52 & 27 & 15 & 6 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Recommended feed}
+To keep recommendations related to what the student wants, only activities that match one of the student's interests ($I = 1$) will appear in the recommended feed, ranked from the highest to the lowest score. Other open activities can still be found in Explore. A new student has no history, so $C$ is 0 and the score uses preferences only, which is a common way to address the cold-start problem~\cite{Abdullah2021}. If no open activity matches the student's interests, the feed shows a message and lists the soonest upcoming activities under a separate heading, so that unrelated activities are never presented as recommendations.
+
+Table~\ref{tab:example} shows an example for a beginner who likes badminton and jogging, is free on weekend mornings, and has played badminton with another student, Ben. The three sets agree on the first activity but differ in how they rank the others. Set~C, which gives schedule and previous companions little weight, scores the Wednesday badminton game much higher than the other sets and ranks the jogging activity above the badminton game that Ben joined.
+
+\begin{table}[htbp]
+\centering
+\caption{Example of activity scores under each weight set}
+\label{tab:example}
+\begin{tabular}{p{3.8in} c c c}
+\hline\hline
+\textbf{Activity} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\hline
+Beginner badminton, Saturday morning, Ben joined & 100 & 100 & 100 \\
+Beginner jogging, Sunday morning & 85 & 75 & 94 \\
+Intermediate badminton, Saturday morning, Ben joined & 87.5 & 87.5 & 86.5 \\
+Beginner badminton, Wednesday afternoon & 65 & 50 & 79 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Companion suggestions}
+Students who share at least one interest are suggested as possible companions, ranked by the Jaccard coefficient of their interests~\cite{Jaccard1912}:
+\begin{equation}
+J(X,Y) = \frac{|X \cap Y|}{|X \cup Y|}
+\label{eq:jaccard}
+\end{equation}
+where $X$ and $Y$ are the two students' sets of interests. For example, a student who likes badminton, jogging, and hiking and another who likes badminton, hiking, and volleyball share two of four distinct interests, so $J = 0.5$. Among students with the same value, previous companions are listed first. Availability is not used, so that it stays private. Suspended or banned accounts are never suggested, and neither are participants whom the student would not join again.
+
+\subsubsection{Previous companions}\label{sec:prev}
+Two students are previous companions if they joined or hosted the same past activity that was marked as done, which is found from the participation records. The post-event evaluation refines this list. A student who answered that they did not attend an activity has no previous companions from it, and a participant or host whom the student would not join again, or with whom the student did not feel safe, is no longer the student's previous companion. This answer is private, and the other participant is not told. A student who skips the evaluation keeps all previous companions from that activity, so skipping it does not reduce their recommendations. The activity ratings are not used in the score, since they describe a past activity that will not happen again, but they are used in the summary reports and the evaluation. The previous companions section lists upcoming activities that a previous companion has joined, ranked with (\ref{eq:activity}).
+
+\subsubsection{Notifications}
+When a student opens the application, activities posted since their last visit are scored with (\ref{eq:activity}). A notification is created for a new activity if it matches one of the student's interests and would appear among the top three activities in the student's feed, up to three notifications per day. Limiting notifications to relevant activities follows evidence that frequent irrelevant notifications lead users to stop using an application~\cite{Wohllebe2021}.
+
+\subsection{Testing and Evaluation}\label{sec:testing}
+IskaSama will be evaluated in three stages, which are named the same way throughout this paper: \textit{technical testing}, done by the researcher before deployment; \textit{preliminary testing}, in which ten to fifteen students compare the three weight sets; and a \textit{one-month testing period} with UPLB students using the selected set.
+
+\subsubsection{Technical testing}
+Technical testing will check that the application works correctly before any student uses it. Each feature will have black-box test cases~\cite{Kurniadi2025} that list the input, the expected result, and the actual result. The scores will also be checked against the formulas. Since $I$ and $C$ can each be 0 or 1, and $K$ and $T$ can each be 0, 0.5, or 1, the activity score has 36 possible combinations, and all 36 will be tested under each of the three weight sets. Edge cases will also be tested, such as a student with no interests set, a student who chose \textit{Any} for skill level, a student with no history, a full or past activity, and more than three notifications in one day. The messaging feature will be tested only to confirm that it works. All critical test cases and at least 90\% of all test cases are expected to pass.
+
+The administrator and super administrator features will be tested by checking that each role can open only its own screens, so that students cannot open either and administrators cannot open the dashboard, logs, or summary reports; that a banned student cannot sign in or post; that a deleted account's profile, preferences, availability, and messages are removed; that every administrator action is written to the logs; and that the counts in the engagement graphs and in each type of summary report match counts computed directly from the exported logs. The safety features (post-event evaluation, host trust indicator, safety reminders, safety reports, and investigation reports) are considered in the design but will not be tested in this study, as stated in the Scope and Limitations, and are left for future work. The PII check will be tested with sample posts and messages that contain mobile numbers in different formats, e-mail addresses, and links, and with sample content that contains none, to confirm that only the first are flagged and that redacted text no longer appears to any user.
+
+The database will be tested by checking that each join updates the number of remaining slots, that only one of two students joining the last slot at the same time succeeds, that the security rules stop other users from reading a student's availability or an activity's messages, and that every recommendation shown, activity opened, and join is written to the logs. All database test cases are expected to pass.
+
+\textit{Complexity analysis.} The time complexity of the recommendations will be analyzed by counting how many steps they take as the data grow. To build a student's feed, each of the $n$ open activities is checked against the constraints and scored with (\ref{eq:activity}). Each score needs only a few checks, since the student's interests and previous companions are kept as sets, so scoring takes $O(n)$ time and sorting the scores takes $O(n \log n)$. The feed therefore takes $O(n \log n)$ time. Companion suggestions compute (\ref{eq:jaccard}) for each of the other $u$ students and sort the results, which takes $O(u \log u)$ time when the number of interests per student is small. Notifications score only the activities posted since the student's last visit, so they add little work. The number of database reads also grows with $n$, which matters because the free Firebase plan limits the number of reads per day.
+
+\textit{Performance testing.} The analysis will be checked by measuring how long the recommended feed takes to load with 50, 100, 500, and 1,000 activities, using test records that will be deleted before preliminary testing. Each size will be measured five times, and the average time and number of database reads will be recorded. About one second is the limit for keeping a user's flow of thought uninterrupted~\cite{Nielsen1993}, so this is the target for normal use. With 1,000 activities, the feed is expected to load in under two seconds.
+
+Before deployment, the researcher will also go through the main user flows from start to finish on physical phones, using separate accounts as a host, as participants, as an administrator, and as the super administrator, to confirm that posting, joining, recommendations, notifications, messaging, account management, and report generation work together.
+
+\subsubsection{Preliminary testing}
+Ten to fifteen UPLB students who use Android phones will be selected through purposive sampling to compare the three weight sets in one session. Each participant will first set up a profile and post two or three activities that they would actually join, and these posts will form the pool of activities to be ranked. Each participant will then see three top-five lists from the pool, one for each weight set, without labels and in random order. For this comparison, each list will rank the whole pool except the participant's own posts, so that the weight sets can select different activities. 
+
+Each list will be scored with Precision at 5, the share of the five recommended activities marked relevant~\cite{Shani2011}:
+\begin{equation}
+\mbox{Precision at 5} = \frac{\mbox{relevant activities in the top five}}{5}
+\end{equation}
+The three sets will be compared using the Friedman test~\cite{Friedman1937}, which compares three or more conditions rated by the same participants. The set with the highest mean Precision at 5 will be selected, with the number of participants who chose it as their preferred list used to break ties. The selected set is expected to reach a mean Precision at 5 of at least 0.90 and to be higher than the equal-weight baseline. Problems found in the session will be fixed before the one-month testing period, and all testers will then use the same version of the application.
+
+\subsubsection{One-month testing period}
+\textit{Participants.} Twenty to twenty-five UPLB students who are interested in recreational activities and use Android phones will be selected through purposive sampling. Participants of the preliminary testing may also take part. This number is above the 12 to 14 participants needed for reasonably reliable SUS results~\cite{TullisStetson2004}. It is also enough for the Wilcoxon signed-rank test, which cannot detect a difference at the 0.05 level with fewer than six paired cases.
+
+\textit{Procedure.} Testers will attend a short onboarding session where the study is explained, consent is obtained, and the application is installed. Testers will install IskaSama on their own Android phones from an installation (APK) file. For four weeks, they will be asked to open the application at least three times a week, to post activities they are interested in, and to join activities posted by others. When an activity is set, they will be encouraged to actually meet. Weekly reminders will be sent. If too few activities are posted by the end of the second week, testers will be asked to post and join activities on scheduled activity days, and the testing period may be extended by up to two weeks. The researcher will check the engagement dashboard weekly to spot these problems early.
+
+\textit{Data collected.} The application will log the activities each tester posts and whether these appear to other students, the recommendations shown to them together with the values of $I$, $K$, $T$, and $C$, and the activities they open and join, including whether each came from the recommended feed, Explore, the previous companions section, or a notification. It will also log the suggested companions whose profiles they view, the activities they join with suggested or previous companions. Message contents will not be logged. Testers may also fill out a feedback form at any time during the month to report problems, features they liked or disliked, and activities that did not push through~\cite{Bolger2003}. At the end of the month, they will answer the SUS questionnaire~\cite{Brooke1996}, three five-point rating items on whether the recommended activities, suggested companions, and notifications matched their interests, and a few open-ended questions.
+
+\subsubsection{Measures}
+Posting will be evaluated by the share of submitted activities that are saved and appear to other students, with a target of at least 95\%. Relevance will be measured as the share of joined activities that were among the student's top ten recommendations at the time of joining~\cite{Cremonesi2010}, and by comparing how often activities are opened from the recommended feed and from Explore. As the logs store the attribute values of every activity scored each time the feed is built, the top ten under each of the three weight sets can be recomputed for the moment of each join, so the sets can also be compared on the same real joins. The recommendations will be considered relevant if feed activities are opened more often than Explore activities, if the top-ten share is higher in the fourth week than in the first, and if the mean rating for recommended activities is above 3. Companion suggestions will be evaluated by the share of suggested companions whose profiles are viewed, the share of joins made together with a suggested or previous companion, and the mean rating for suggested companions, which should be above 3. Usefulness will be measured as the share of joins that came from the recommended feed, the previous companions section, and notifications, together with the share of notifications opened. Usability will be measured by the mean SUS score, with a target of 68 or higher~\cite{LewisSauro2018}.
+
+\subsubsection{Data analysis}
+Results will be summarized per week using counts, percentages, and averages. The SUS score of each tester will be computed from the ten item responses $x_1$ to $x_{10}$ as
+\begin{equation}
+\mathrm{SUS} = 2.5\left[\sum_{i\ \mathrm{odd}} (x_i - 1) + \sum_{i\ \mathrm{even}} (5 - x_i)\right]
+\end{equation}
+and interpreted with the adjective rating scale~\cite{Bangor2009}. Relevance in the first and fourth weeks will be compared using the Wilcoxon signed-rank test for testers who joined activities in both weeks, which shows whether the recommendations improved as testers built an engagement history, and the top-ten shares of the three weight sets on the recorded joins will be compared using the Friedman test~\cite{Friedman1937}. Summary reports by time period and place will also be used to describe when and where activities were posted, filled, and attended during the testing period. Feedback entries and open-ended answers will be grouped by theme and checked against the logs, for example to explain why some activities did not fill up.
+
+If the selected set does not perform as expected, the logged attribute values will be used to find which attribute caused less relevant activities to rank high, such as a schedule match outweighing a weak skill fit. The weight sets will then be compared on the same data to show whether another set, or an adjusted one, would have performed better, and these findings will be reported as a basis for improving the recommendations.
+
+\subsection{Ethical Considerations}
+Participation will be voluntary, and testers may withdraw at any time. Personal data will be handled according to the Data Privacy Act of 2012~\cite{RA10173}. Logs will be analyzed by user ID instead of name, message contents will not be analyzed, and availability will never be shown to other users. Testers will be told during onboarding that posts, profiles, and messages are checked for personal information, and administrators will see a message only when it is flagged or reported. Post-event evaluations, including their written descriptions, will be visible only to their authors and will not be analyzed in this study. The description in a safety report will be seen by the administrators who review it, and the super administrator can see the evaluations, together with the messages of the activity concerned, when generating an investigation report for a safety report. Every investigation report is linked to a safety report and is logged, and testers will be told during onboarding how their records may be used if a safety concern is investigated. Testers who withdraw or delete their accounts will have their personal data removed, and only their anonymized logs will be kept for the evaluation. The administrator and super administrator accounts will be held by the researcher during the study.
+
+% ================= REFERENCES =================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\singlespacing
+\setlength{\itemsep}{6pt}
+\bibliographystyle{IEEEtran}
+\bibliography{cs190-ieee}
+\endgroup
+
+\end{document}

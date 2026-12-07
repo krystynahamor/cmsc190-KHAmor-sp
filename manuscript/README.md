@@ -1,4 +1,9 @@
-#ICS Thesis Latex Template v1.0
+# IskaSama SP1 Manuscript
+* Texfiles/cs190-ieee.tex - main LaTeX file
+* Texfiles/cs190-ieee.bib - references
+* Texfiles/IEEEtran.bst - IEEE bibliography style
+* Texfiles/wireframes/ - figures
+<!-- #ICS Thesis Latex Template v1.0
 
 ##Files
 * icsthesis.cls       - Document class for latex
@@ -31,4 +36,4 @@
 3. Format of Sir Pabico's MS Thesis: "Standardizing Genetic Algorithms Using Experimental Models", 1999
 
 You can also fork/clone the project on github:
-https://github.com/jceplaras/icsthesislatextemplate
+https://github.com/jceplaras/icsthesislatextemplate -->
